@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | VetCare Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-wrapper">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-paw"></i>
+        </div>
+        <div>
+          <span class="brand-name d-block">VetCare</span>
+          <small class="brand-tag">Admin &amp; Staff Portal</small>
+        </div>
+        <button class="btn btn-sm d-lg-none ms-auto text-muted" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark fs-5"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-clinic-card mx-3 my-3 p-3 rounded-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <i class="fa-solid fa-shield-cat text-purple"></i>
+          <span class="fw-bold small">Happy Paws Branch</span>
+        </div>
+        <p class="mb-0 x-small text-muted">Clinic Status: <span class="text-success fw-bold">● Open Now</span></p>
+      </div>
+
+      <ul class="nav flex-column sidebar-nav px-3 gap-1">
+        <li class="nav-item">
+          <a class="nav-link active" href="dashboard.html">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="profile.html">
+            <i class="fa-solid fa-id-card"></i>
+            <span>My Profile</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="pets.html">
+            <i class="fa-solid fa-shield-dog"></i>
+            <span>Pet Records</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="appointments.html">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Appointments</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="petHotel.html">
+            <i class="fa-solid fa-hotel"></i>
+            <span>Pet Hotel</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="petShop.html">
+            <i class="fa-solid fa-store"></i>
+            <span>Pet Shop</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="vouchers.html">
+            <i class="fa-solid fa-ticket"></i>
+            <span>Vouchers</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Contact Us</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer mt-auto p-3">
+        <a href="index.html" id="logoutBtn" class="nav-link logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light rounded-3 d-lg-none" id="openSidebarBtn" aria-label="Open Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h2 class="page-greeting mb-0" id="dashWelcomeHeading">Welcome back, Admin! <span class="wave-emoji">🐾</span></h2>
+            <p class="current-date mb-0 small text-muted">
+              <i class="fa-regular fa-calendar me-1"></i>
+              <span id="currentDateDisplay">Saturday, 12 December 2026</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Notification Dropdown -->
+          <div class="dropdown">
+            <button class="btn notif-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
+              <i class="fa-regular fa-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-pink-badge">3</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2 notif-dropdown">
+              <li class="dropdown-header fw-bold">Clinic Notifications</li>
+              <li><a class="dropdown-item rounded-3 py-2 small" href="appointments.html"><i class="fa-solid fa-syringe text-purple me-2"></i>Coco's vaccination at 10:30 AM</a></li>
+              <li><a class="dropdown-item rounded-3 py-2 small" href="pets.html"><i class="fa-solid fa-paw text-warning me-2"></i>Snowy's vaccine status is Pending</a></li>
+              <li><a class="dropdown-item rounded-3 py-2 small" href="appointments.html"><i class="fa-solid fa-check-circle text-success me-2"></i>Milo's check-up confirmed</a></li>
+            </ul>
+          </div>
+
+          <!-- Dynamic Logged-In Staff Badge -->
+          <a href="profile.html" class="admin-profile-pill text-decoration-none d-flex align-items-center gap-2" title="View My Staff Profile">
+            <div class="admin-avatar overflow-hidden" id="topbarStaffAvatar">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div class="d-none d-sm-block text-start">
+              <div class="fw-bold small lh-1 text-dark" id="topbarStaffName">Staff Member</div>
+              <small class="text-muted x-small" id="topbarStaffRole">Loading...</small>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+        <!-- 4 Summary Cards Synced with Shared Data -->
+        <div class="row g-3 g-xl-4 mb-4">
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card card-pastel-yellow h-100">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="summary-label">Total Appointments</span>
+                  <h3 class="summary-value mt-2 mb-1" id="statTodayAppointments">6</h3>
+                  <span class="summary-trend x-small" id="statAppointmentsBreakdown">Pending: 2 • Confirmed: 2 • Completed: 1 • Cancelled: 1</span>
+                </div>
+                <div class="summary-icon icon-yellow">
+                  <i class="fa-solid fa-calendar-day"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card card-pastel-pink h-100">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="summary-label">Active Visits (Pending + Confirmed)</span>
+                  <h3 class="summary-value mt-2 mb-1" id="statUnderTreatment">4</h3>
+                  <span class="summary-trend"><i class="fa-solid fa-heart-pulse me-1"></i>Synced with Appointments</span>
+                </div>
+                <div class="summary-icon icon-pink">
+                  <i class="fa-solid fa-stethoscope"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card card-pastel-purple h-100">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="summary-label">Total Registered Pets</span>
+                  <h3 class="summary-value mt-2 mb-1" id="statTotalPets">8</h3>
+                  <span class="summary-trend"><i class="fa-solid fa-paw me-1"></i>Active clinic patients</span>
+                </div>
+                <div class="summary-icon icon-purple">
+                  <i class="fa-solid fa-paw"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="summary-card card-pastel-mint h-100">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <span class="summary-label">Monthly Revenue</span>
+                  <h3 class="summary-value mt-2 mb-1" id="statMonthlyRevenue">RM 8,450.00</h3>
+                  <span class="summary-trend"><i class="fa-solid fa-coins me-1"></i>December 2026</span>
+                </div>
+                <div class="summary-icon icon-mint">
+                  <i class="fa-solid fa-wallet"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart + Recent Appointments Row -->
+        <div class="row g-4 mb-4">
+          <!-- Doughnut Chart Card -->
+          <div class="col-12 col-lg-5">
+            <div class="content-card h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h5 class="card-section-title mb-0">Distribution of Treated Animals</h5>
+                  <small class="text-muted">Patient breakdown by species (%)</small>
+                </div>
+                <span class="badge rounded-pill bg-pastel-purple text-purple-dark px-3 py-2">100 Patients</span>
+              </div>
+              <div class="chart-container my-auto">
+                <canvas id="treatedAnimalsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Appointments Card -->
+          <div class="col-12 col-lg-7">
+            <div class="content-card h-100 d-flex flex-column">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                  <h5 class="card-section-title mb-0">Recent Appointments</h5>
+                  <small class="text-muted">Latest clinic bookings synced with Appointments Management</small>
+                </div>
+                <a href="appointments.html" class="btn btn-sm btn-vet-primary fw-bold">
+                  View All Appointments <i class="fa-solid fa-arrow-right ms-1"></i>
+                </a>
+              </div>
+
+              <div class="table-responsive flex-grow-1">
+                <table class="table table-hover align-middle vet-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Pet Name</th>
+                      <th>Customer</th>
+                      <th>Treatment</th>
+                      <th>Date &amp; Time</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentAppointmentsBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Quick Action Strip -->
+              <div class="quick-actions-strip mt-3 pt-3 border-top d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                <span class="small text-muted fw-semibold"><i class="fa-solid fa-sparkles text-warning me-1"></i>Quick Admin Shortcuts:</span>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="pets.html" class="btn btn-sm btn-vet-yellow"><i class="fa-solid fa-plus me-1"></i>Register Pet</a>
+                  <a href="appointments.html" class="btn btn-sm btn-vet-pink"><i class="fa-solid fa-calendar-plus me-1"></i>Manage Appointments</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Operations Overview Row -->
+        <div class="row g-3 g-xl-4">
+          <!-- Pet Hotel Management -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="content-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge rounded-pill bg-pastel-purple text-purple-dark px-3 py-1">Pet Hotel</span>
+                  <span class="pet-mini-avatar bg-pastel-purple text-purple"><i class="fa-solid fa-hotel"></i></span>
+                </div>
+                <h6 class="fw-bold mb-1">Active Hotel Reservations</h6>
+                <h4 class="fw-extrabold mb-1" id="dashActiveHotelCount">3 Bookings</h4>
+                <p class="small text-muted mb-3">Manage boarding suites, rates, check-ins &amp; check-outs.</p>
+              </div>
+              <a href="petHotel.html" class="btn btn-sm btn-vet-soft-purple w-100">
+                <i class="fa-solid fa-bed me-1"></i> Manage Pet Hotel
+              </a>
+            </div>
+          </div>
+
+          <!-- Pet Shop Inventory & Orders -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="content-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge rounded-pill bg-pastel-yellow text-dark px-3 py-1">Pet Shop</span>
+                  <span class="pet-mini-avatar bg-pastel-yellow text-warning"><i class="fa-solid fa-boxes-stacked"></i></span>
+                </div>
+                <h6 class="fw-bold mb-1">Customer Shop Orders</h6>
+                <h4 class="fw-extrabold mb-1" id="dashCartItemCount">3 Orders</h4>
+                <p class="small text-muted mb-3">Manage product inventory, stock levels &amp; order fulfillment.</p>
+              </div>
+              <a href="petShop.html" class="btn btn-sm btn-vet-yellow w-100">
+                <i class="fa-solid fa-store me-1"></i> Manage Pet Shop
+              </a>
+            </div>
+          </div>
+
+          <!-- Voucher Management -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="content-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge rounded-pill bg-pastel-pink text-pink px-3 py-1">Vouchers</span>
+                  <span class="pet-mini-avatar bg-pastel-pink text-pink"><i class="fa-solid fa-ticket"></i></span>
+                </div>
+                <h6 class="fw-bold mb-1">Active Promo Vouchers</h6>
+                <h4 class="fw-extrabold mb-1" id="dashAvailableVouchers">4 Active</h4>
+                <p class="small text-muted mb-3">Create, edit, activate or deactivate promotional codes.</p>
+              </div>
+              <a href="vouchers.html" class="btn btn-sm btn-vet-pink w-100">
+                <i class="fa-solid fa-tags me-1"></i> Manage Vouchers
+              </a>
+            </div>
+          </div>
+
+          <!-- Staff Information Overview (Synced with Register Staff & Staff Profile) -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="content-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge rounded-pill bg-pastel-purple text-purple-dark px-3 py-1">Staff Records</span>
+                  <span class="pet-mini-avatar bg-pastel-purple text-purple"><i class="fa-solid fa-user-doctor"></i></span>
+                </div>
+                <h6 class="fw-bold mb-1">Total Registered Staff: <span id="dashTotalStaff">4</span></h6>
+                <p class="x-small text-muted mb-1">
+                  Active: <strong class="text-success" id="dashActiveStaff">4</strong> •
+                  Inactive: <strong class="text-danger" id="dashInactiveStaff">0</strong>
+                </p>
+                <p class="x-small text-muted mb-3">
+                  Latest: <strong id="dashRecentStaff">Dr. Hannah Lim</strong>
+                </p>
+              </div>
+              <a href="profile.html" class="btn btn-sm btn-vet-soft-purple w-100">
+                <i class="fa-solid fa-id-card me-1"></i> Staff Profile &amp; Directory
+              </a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Consistent Footer -->
+      <footer class="portal-footer text-center py-3 px-3">
+        &copy; 2026 VetCare Portal | Veterinary Clinic &amp; Pet Care Management System
+      </footer>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>

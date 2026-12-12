@@ -1,0 +1,1103 @@
+/* =========================================================
+   VetCare Portal - Pastel Veterinary Clinic Theme
+   ========================================================= */
+
+:root {
+  --primary-yellow: #FFD966;
+  --light-yellow: #FFF4CC;
+  --purple: #A78BFA;
+  --purple-dark: #6D4AFF;
+  --light-purple: #F1EBFF;
+  --pink: #F8A8C4;
+  --pink-dark: #D94E82;
+  --light-pink: #FFF0F5;
+  --mint: #A7F3D0;
+  --light-mint: #ECFDF5;
+  --bg-cream: #FFFDF8;
+  --text-main: #454052;
+  --text-muted: #7B748B;
+  --white: #FFFFFF;
+  --border-soft: #F0EAF8;
+  --shadow-soft: 0 10px 28px rgba(167, 139, 250, 0.12);
+  --shadow-hover: 0 14px 34px rgba(167, 139, 250, 0.20);
+  --radius-card: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-title, .brand-name {
+  font-family: 'Quicksand', sans-serif;
+  color: var(--text-main);
+}
+
+.x-small {
+  font-size: 0.78rem;
+}
+
+.text-purple {
+  color: var(--purple-dark) !important;
+}
+
+.text-purple-dark {
+  color: #5B3CC4 !important;
+}
+
+.text-pink {
+  color: var(--pink-dark) !important;
+}
+
+.bg-pastel-yellow {
+  background-color: var(--light-yellow) !important;
+}
+
+.bg-pastel-purple {
+  background-color: var(--light-purple) !important;
+}
+
+.bg-pastel-pink {
+  background-color: var(--light-pink) !important;
+}
+
+/* =========================================================
+   Buttons & Inputs
+   ========================================================= */
+
+.btn-vet-primary {
+  background: linear-gradient(135deg, var(--primary-yellow), #FFCA3A);
+  color: var(--text-main);
+  border: none;
+  border-radius: 50px;
+  padding: 0.55rem 1.35rem;
+  box-shadow: 0 6px 16px rgba(255, 217, 102, 0.45);
+  transition: all 0.25s ease;
+}
+
+.btn-vet-primary:hover {
+  background: linear-gradient(135deg, #FFCF40, #FFC107);
+  color: var(--text-main);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 217, 102, 0.65);
+}
+
+.btn-vet-purple {
+  background: linear-gradient(135deg, var(--purple), #906EFE);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  padding: 0.6rem 1.35rem;
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.38);
+  transition: all 0.25s ease;
+}
+
+.btn-vet-purple:hover {
+  background: linear-gradient(135deg, #9877F9, #7C56FA);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(167, 139, 250, 0.52);
+}
+
+.btn-vet-soft-purple {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.btn-vet-soft-purple:hover {
+  background-color: var(--purple);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn-vet-yellow {
+  background-color: var(--light-yellow);
+  color: #7A5800;
+  border: 1px solid var(--primary-yellow);
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-vet-yellow:hover {
+  background-color: var(--primary-yellow);
+  color: var(--text-main);
+}
+
+.btn-vet-pink {
+  background-color: var(--light-pink);
+  color: var(--pink-dark);
+  border: 1px solid var(--pink);
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-vet-pink:hover {
+  background-color: var(--pink);
+  color: var(--white);
+}
+
+.btn-vet-mint {
+  background-color: var(--light-mint);
+  color: #0F766E;
+  border: 1px solid #6EE7B7;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.btn-vet-mint:hover {
+  background-color: #10B981;
+  color: var(--white);
+}
+
+.custom-input-group .input-group-text {
+  background-color: var(--light-purple);
+  border: 1.5px solid var(--border-soft);
+  border-right: none;
+  color: #6D4AFF;
+  border-radius: 14px 0 0 14px;
+}
+
+.custom-input-group .form-control,
+.custom-input-group .form-select {
+  border: 1.5px solid var(--border-soft);
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  color: var(--text-main);
+  padding: 0.6rem 0.9rem;
+}
+
+.password-input-group .form-control {
+  border-right: none;
+  border-radius: 0;
+}
+
+.password-input-group .toggle-pass-btn {
+  background-color: var(--white);
+  border: 1.5px solid var(--border-soft);
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  color: var(--text-muted);
+  padding: 0.6rem 0.9rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-input-group .toggle-pass-btn:hover {
+  background-color: var(--light-purple);
+  color: var(--purple-dark);
+}
+
+.custom-input-group .form-control:focus,
+.custom-input-group .form-select:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.2);
+}
+
+.custom-select-pill {
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.6rem 0.9rem;
+  color: var(--text-main);
+}
+
+/* =========================================================
+   Login Page (index.html) - Unified with Dashboard Theme
+   ========================================================= */
+
+.login-body {
+  background: radial-gradient(circle at 12% 18%, var(--light-yellow) 0%, transparent 45%),
+              radial-gradient(circle at 88% 20%, var(--light-pink) 0%, transparent 48%),
+              radial-gradient(circle at 50% 90%, var(--light-purple) 0%, transparent 52%),
+              var(--bg-cream);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.paw-float {
+  position: fixed;
+  opacity: 0.24;
+  z-index: 0;
+  pointer-events: none;
+  animation: floatPaw 6s ease-in-out infinite;
+}
+
+.paw-1 { top: 8%; left: 8%; font-size: 3.2rem; color: var(--purple); }
+.paw-2 { top: 15%; right: 10%; font-size: 2.8rem; color: var(--pink); animation-delay: 1s; }
+.paw-3 { bottom: 14%; left: 12%; font-size: 2.6rem; color: var(--primary-yellow); opacity: 0.55; animation-delay: 2s; }
+.paw-4 { bottom: 10%; right: 9%; font-size: 3.5rem; color: var(--purple); animation-delay: 1.5s; }
+.paw-5 { top: 50%; left: 5%; font-size: 2rem; color: var(--pink); animation-delay: 2.5s; }
+.paw-6 { top: 54%; right: 6%; font-size: 2.2rem; color: var(--primary-yellow); opacity: 0.5; animation-delay: 3s; }
+
+@keyframes floatPaw {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 465px;
+  background: var(--white);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.login-card-header {
+  background: linear-gradient(135deg, var(--light-yellow) 0%, var(--light-pink) 52%, var(--light-purple) 100%);
+  padding: 2rem 1.75rem 1.6rem;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.login-logo-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary-yellow), var(--pink));
+  color: var(--text-main);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(248, 168, 196, 0.38);
+  border: 3px solid var(--white);
+}
+
+.brand-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.brand-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pet-avatar-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.pet-bubble {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  border: 2px solid var(--white);
+  box-shadow: 0 4px 10px rgba(167, 139, 250, 0.16);
+  transition: transform 0.25s ease;
+}
+
+.pet-bubble:hover {
+  transform: scale(1.12);
+}
+
+.login-card-body {
+  padding: 1.85rem 1.85rem 2rem;
+}
+
+.login-mode-tabs {
+  background-color: var(--bg-cream);
+  border: 1.5px solid var(--border-soft);
+}
+
+.vet-form-check .form-check-input {
+  border: 1.5px solid var(--purple);
+  cursor: pointer;
+}
+
+.vet-form-check .form-check-input:checked {
+  background-color: var(--purple-dark);
+  border-color: var(--purple-dark);
+}
+
+.vet-form-check .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.25);
+}
+
+.demo-hint-pill {
+  background-color: var(--light-yellow);
+  color: #7A5800;
+  border: 1px solid var(--primary-yellow);
+  padding: 0.25rem 0.7rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   App Shell: Sidebar & Main Content
+   ========================================================= */
+
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 268px;
+  background-color: var(--white);
+  border-right: 1.5px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1040;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary-yellow), var(--pink));
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 12px rgba(248, 168, 196, 0.35);
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.brand-tag {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.sidebar-clinic-card {
+  background: linear-gradient(135deg, var(--light-purple), var(--light-pink));
+  border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.sidebar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 1rem;
+  border-radius: 14px;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: all 0.22s ease;
+}
+
+.sidebar-nav .nav-link i {
+  width: 22px;
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--purple-dark);
+}
+
+.sidebar-nav .nav-link:hover {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+  transform: translateX(4px);
+}
+
+.sidebar-nav .nav-link.active {
+  background: linear-gradient(135deg, var(--purple), #906EFE);
+  color: var(--white);
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.38);
+}
+
+.sidebar-nav .nav-link.active i {
+  color: var(--primary-yellow);
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background-color: var(--light-pink);
+  color: var(--pink-dark);
+  font-weight: 700;
+  transition: all 0.22s ease;
+}
+
+.logout-link:hover {
+  background-color: var(--pink);
+  color: var(--white);
+}
+
+.main-content {
+  margin-left: 268px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* =========================================================
+   Topbar
+   ========================================================= */
+
+.topbar {
+  background-color: var(--white);
+  border-bottom: 1.5px solid var(--border-soft);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.page-greeting {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.notif-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background-color: var(--light-yellow);
+  color: #7A5800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 217, 102, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.notif-btn:hover {
+  transform: scale(1.06);
+  background-color: var(--primary-yellow);
+}
+
+.bg-pink-badge {
+  background-color: var(--pink-dark);
+  font-size: 0.65rem;
+}
+
+.notif-dropdown {
+  width: 280px;
+}
+
+.admin-profile-pill {
+  background-color: var(--light-purple);
+  padding: 0.35rem 0.85rem 0.35rem 0.45rem;
+  border-radius: 50px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.admin-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   Cards & Dashboard Elements
+   ========================================================= */
+
+.content-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 1.4rem;
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-section-title {
+  font-weight: 700;
+  font-size: 1.12rem;
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.summary-card {
+  border-radius: var(--radius-card);
+  padding: 1.35rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-pastel-yellow {
+  background: linear-gradient(135deg, var(--light-yellow), #FFE89E);
+}
+
+.card-pastel-pink {
+  background: linear-gradient(135deg, var(--light-pink), #FFD6E5);
+}
+
+.card-pastel-purple {
+  background: linear-gradient(135deg, var(--light-purple), #E2D6FF);
+}
+
+.card-pastel-mint {
+  background: linear-gradient(135deg, var(--light-mint), #CCFBEF);
+}
+
+.summary-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.summary-trend {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  opacity: 0.8;
+}
+
+.summary-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.icon-yellow { color: #D98A00; }
+.icon-pink { color: var(--pink-dark); }
+.icon-purple { color: var(--purple-dark); }
+.icon-mint { color: #0D9488; }
+
+.chart-container {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* =========================================================
+   Tables & Badges
+   ========================================================= */
+
+.vet-table thead th {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: none;
+  padding: 0.85rem 0.9rem;
+}
+
+.vet-table thead th:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.vet-table thead th:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.vet-table tbody td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 0.92rem;
+}
+
+.vet-table tbody tr:hover {
+  background-color: #FAF7FF;
+}
+
+.pet-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 0.42rem 0.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.badge-confirmed {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+  border: 1px solid var(--purple);
+}
+
+.badge-pending {
+  background-color: var(--light-yellow);
+  color: #855D00;
+  border: 1px solid var(--primary-yellow);
+}
+
+.badge-completed {
+  background-color: var(--light-pink);
+  color: var(--pink-dark);
+  border: 1px solid var(--pink);
+}
+
+.badge-cancelled {
+  background-color: #F1F1F5;
+  color: #6B6878;
+  border: 1px solid #D4D2DF;
+}
+
+.badge-vaccinated {
+  background-color: var(--light-mint);
+  color: #0F766E;
+  border: 1px solid #6EE7B7;
+}
+
+.badge-overdue {
+  background-color: var(--light-pink);
+  color: var(--pink-dark);
+  border: 1px solid var(--pink);
+}
+
+/* Table Action Buttons */
+.btn-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+  transform: translateY(-2px);
+}
+
+.btn-action-view {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+}
+
+.btn-action-edit {
+  background-color: var(--light-yellow);
+  color: #855D00;
+}
+
+.btn-action-delete {
+  background-color: var(--light-pink);
+  color: var(--pink-dark);
+}
+
+/* =========================================================
+   Appointment Cards (appointments.html)
+   ========================================================= */
+
+.appointment-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  padding: 1.3rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.appointment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.appointment-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-yellow), var(--pink), var(--purple));
+}
+
+.appt-pet-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.appt-meta-box {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.appt-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+}
+
+.appt-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+.appt-meta-row i {
+  width: 16px;
+  color: var(--purple-dark);
+  text-align: center;
+}
+
+/* =========================================================
+   NEW FEATURES: Pet Hotel, Pet Shop, Vouchers & Contact Us
+   ========================================================= */
+
+.feature-hero-banner {
+  background: linear-gradient(135deg, var(--light-yellow) 0%, var(--light-pink) 52%, var(--light-purple) 100%);
+  border-radius: var(--radius-card);
+  padding: 1.65rem;
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+}
+
+.hotel-perk-pill {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.suite-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.suite-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.suite-visual-banner {
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.suite-visual-banner i.suite-main-icon {
+  font-size: 2.8rem;
+  margin-bottom: 0.35rem;
+}
+
+.addon-check-card {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background-color: var(--bg-cream);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.addon-check-card:hover {
+  border-color: var(--purple);
+  background-color: var(--light-purple);
+}
+
+.price-summary-box {
+  background: linear-gradient(135deg, var(--light-purple), var(--light-yellow));
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.hotel-booking-item {
+  background-color: var(--bg-cream);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+/* Pet Shop Pills & Product Cards */
+.category-pill {
+  background-color: var(--light-purple);
+  color: #5B3CC4;
+  border-radius: 50px;
+  padding: 0.42rem 0.95rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.category-pill:hover {
+  background-color: var(--purple);
+  color: var(--white);
+}
+
+.category-pill.active {
+  background: linear-gradient(135deg, var(--purple), #906EFE);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.35);
+}
+
+.product-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-thumb-box {
+  height: 135px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.75rem;
+  position: relative;
+}
+
+.vet-offcanvas {
+  border-left: 2px solid var(--border-soft);
+}
+
+.cart-item-row {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.75rem;
+}
+
+/* Vouchers */
+.voucher-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  border: 2px dashed var(--purple);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.voucher-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.voucher-card.voucher-inactive {
+  opacity: 0.68;
+  border-color: #CBD5E1;
+}
+
+.voucher-top-band {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voucher-code-pill {
+  background-color: var(--white);
+  color: var(--text-main);
+  border: 1.5px dashed var(--purple-dark);
+  border-radius: 12px;
+  padding: 0.35rem 0.8rem;
+  font-family: monospace;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+}
+
+/* Contact Us */
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.clinic-map-wrapper {
+  min-height: 290px;
+}
+
+/* =========================================================
+   Empty State & Modals & Footer
+   ========================================================= */
+
+.empty-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--light-yellow), var(--light-purple));
+  color: var(--purple-dark);
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vet-modal {
+  border-radius: 24px;
+  border: 2px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.vet-modal .modal-header {
+  background: linear-gradient(135deg, var(--light-yellow), var(--light-purple));
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.portal-footer {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  border-top: 1px solid var(--border-soft);
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* =========================================================
+   Responsive Design (Tablet & Mobile)
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(69, 64, 82, 0.35);
+    z-index: 1035;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .page-greeting {
+    font-size: 1.1rem;
+  }
+
+  .topbar {
+    padding: 0.85rem 1rem;
+  }
+
+  .summary-value {
+    font-size: 1.45rem;
+  }
+}

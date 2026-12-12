@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us &amp; Our Clinic | VetCare Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="contact">
+  <div class="app-wrapper">
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-paw"></i>
+        </div>
+        <div>
+          <span class="brand-name d-block">VetCare</span>
+          <small class="brand-tag">Clinic Portal</small>
+        </div>
+        <button class="btn btn-sm d-lg-none ms-auto text-muted" id="closeSidebarBtn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark fs-5"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-clinic-card mx-3 my-3 p-3 rounded-4">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <i class="fa-solid fa-shield-cat text-purple"></i>
+          <span class="fw-bold small">Happy Paws Branch</span>
+        </div>
+        <p class="mb-0 x-small text-muted">Clinic Status: <span class="text-success fw-bold">● Open Now</span></p>
+      </div>
+
+      <nav class="sidebar-nav px-3">
+        <ul class="nav flex-column gap-2">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link" data-nav="dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="profile.html" class="nav-link" data-nav="profile">
+              <i class="fa-solid fa-id-card"></i>
+              <span>My Profile</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="pets.html" class="nav-link" data-nav="pets">
+              <i class="fa-solid fa-paw"></i>
+              <span>Pet Records</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="appointments.html" class="nav-link" data-nav="appointments">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Appointments &amp; Treatments</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="petHotel.html" class="nav-link" data-nav="hotel">
+              <i class="fa-solid fa-hotel"></i>
+              <span>Pet Hotel</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="petShop.html" class="nav-link" data-nav="shop">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Pet Shop</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="vouchers.html" class="nav-link" data-nav="vouchers">
+              <i class="fa-solid fa-ticket"></i>
+              <span>Vouchers &amp; Offers</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link active" data-nav="contact">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Contact Us</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer mt-auto p-3">
+        <a href="index.html" id="logoutBtn" class="nav-link logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-light rounded-3 d-lg-none" id="openSidebarBtn" aria-label="Open Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h2 class="page-greeting mb-0">Our Clinic &amp; Contact Details</h2>
+            <p class="current-date mb-0 small text-muted">
+              <i class="fa-regular fa-calendar me-1"></i>
+              <span id="currentDateDisplay">Thursday, 10 December 2026</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-sm btn-vet-soft-purple px-3" data-bs-toggle="modal" data-bs-target="#editClinicModal">
+            <i class="fa-solid fa-pen-to-square me-1"></i> Edit Sample Info
+          </button>
+          
+          <!-- Dynamic Logged-In Staff Badge -->
+          <a href="profile.html" class="admin-profile-pill text-decoration-none d-flex align-items-center gap-2" title="View My Staff Profile">
+            <div class="admin-avatar overflow-hidden" id="topbarStaffAvatar">
+              <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <div class="d-none d-sm-block text-start">
+              <div class="fw-bold small lh-1 text-dark" id="topbarStaffName">Staff Member</div>
+              <small class="text-muted x-small" id="topbarStaffRole">Loading...</small>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+        <!-- Alert Container -->
+        <div id="pageAlertContainer"></div>
+
+        <!-- Clinic Introduction Hero -->
+        <div class="feature-hero-banner mb-4">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-8">
+              <span class="badge rounded-pill bg-white text-purple-dark px-3 py-2 mb-2 shadow-sm">
+                <i class="fa-solid fa-hospital text-purple me-1"></i> Shah Alam, Selangor, Malaysia
+              </span>
+              <h3 class="fw-bold mb-2" id="clinicNameHeading">VetCare Veterinary Clinic</h3>
+              <p class="text-muted mb-3">
+                Dedicated to compassionate, gentle, and modern veterinary care for cats, dogs, rabbits, birds, and pocket pets. From routine vaccinations and dental hygiene to cozy Pet Hotel stays and nutritional supplies, our friendly team is here for your furry family.
+              </p>
+
+              <!-- Functional Action Buttons: Call Us, WhatsApp Us, Get Directions -->
+              <div class="d-flex flex-wrap gap-2">
+                <a href="tel:+60355108899" id="btnCallClinic" class="btn btn-vet-primary fw-bold">
+                  <i class="fa-solid fa-phone me-2"></i>Call Us
+                </a>
+                <a href="https://wa.me/60123456789?text=Hello%20VetCare%20Veterinary%20Clinic!%20I%20would%20like%20to%20inquire%20about%20my%20pet." target="_blank" rel="noopener noreferrer" id="btnWhatsappClinic" class="btn btn-vet-mint fw-bold">
+                  <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp Us
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Seksyen+7+Shah+Alam+Selangor+Malaysia" target="_blank" rel="noopener noreferrer" id="btnDirectionsClinic" class="btn btn-vet-soft-purple fw-bold">
+                  <i class="fa-solid fa-diamond-turn-right me-2"></i>Get Directions
+                </a>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+              <div class="content-card p-3 bg-white">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="pet-mini-avatar bg-pastel-yellow text-warning"><i class="fa-solid fa-clock"></i></span>
+                  <h6 class="fw-bold mb-0">Operating Hours</h6>
+                </div>
+                <ul class="list-unstyled small mb-0">
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Monday – Friday</span>
+                    <span class="fw-bold" id="clinicHoursWeekday">9:00 AM – 8:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between py-1 border-bottom">
+                    <span class="text-muted">Saturday – Sunday</span>
+                    <span class="fw-bold" id="clinicHoursWeekend">9:30 AM – 6:00 PM</span>
+                  </li>
+                  <li class="d-flex justify-content-between pt-1">
+                    <span class="text-muted">Public Holidays</span>
+                    <span class="fw-bold text-purple" id="clinicHoursHoliday">10:00 AM – 4:00 PM</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information + Location Map Row -->
+        <div class="row g-4 mb-4">
+          <!-- Contact Information Card -->
+          <div class="col-12 col-lg-5">
+            <div class="content-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h5 class="card-section-title mb-3">
+                  <i class="fa-solid fa-address-book text-purple me-2"></i>Clinic Contact Information
+                </h5>
+                <p class="x-small text-muted mb-3">
+                  <i class="fa-solid fa-circle-info me-1"></i>Sample Shah Alam clinic contact details (editable via "Edit Sample Info" above).
+                </p>
+
+                <div class="d-flex flex-column gap-3">
+                  <div class="contact-info-item">
+                    <div class="summary-icon icon-purple"><i class="fa-solid fa-hospital"></i></div>
+                    <div>
+                      <small class="text-muted d-block">Clinic Name</small>
+                      <strong id="displayClinicName">VetCare Veterinary Clinic</strong>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-item">
+                    <div class="summary-icon icon-yellow"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                      <small class="text-muted d-block">Full Address (Shah Alam, Selangor)</small>
+                      <strong id="displayClinicAddress">No. 28, Jalan Plumbum P7/P, Seksyen 7, 40000 Shah Alam, Selangor, Malaysia</strong>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-item">
+                    <div class="summary-icon icon-pink"><i class="fa-solid fa-phone-volume"></i></div>
+                    <div>
+                      <small class="text-muted d-block">Contact Number (Sample)</small>
+                      <strong id="displayClinicPhone">+60 3-5510 8899 / +60 12-345 6789</strong>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-item">
+                    <div class="summary-icon icon-mint"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                      <small class="text-muted d-block">Email Address (Sample)</small>
+                      <strong id="displayClinicEmail">hello@vetcare-shahalam.example.my</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-top">
+                <a href="appointments.html" class="btn btn-vet-primary w-100 fw-bold">
+                  <i class="fa-solid fa-calendar-check me-1"></i> Schedule a Clinic Visit
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Location Map Card -->
+          <div class="col-12 col-lg-7">
+            <div class="content-card h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <h5 class="card-section-title mb-0">
+                    <i class="fa-solid fa-map-location-dot text-pink me-2"></i>Clinic Location Map
+                  </h5>
+                  <small class="text-muted">Seksyen 7, 40000 Shah Alam, Selangor, Malaysia</small>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Seksyen+7+Shah+Alam+Selangor+Malaysia" target="_blank" rel="noopener noreferrer" id="mapExternalLink" class="btn btn-sm btn-vet-soft-purple">
+                  Open Maps <i class="fa-solid fa-up-right-from-square ms-1"></i>
+                </a>
+              </div>
+
+              <div class="clinic-map-wrapper flex-grow-1 rounded-4 overflow-hidden border">
+                <iframe
+                  title="VetCare Veterinary Clinic Shah Alam Map"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=101.4750%2C3.0650%2C101.5150%2C3.0900&amp;layer=mapnik&amp;marker=3.0775%2C101.4950"
+                  style="border:0; width:100%; height:100%; min-height: 290px;"
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clinic Facilities Section -->
+        <div class="content-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="card-section-title mb-0">
+                <i class="fa-solid fa-stethoscope text-purple me-2"></i>Our Clinic Facilities &amp; Services
+              </h5>
+              <small class="text-muted">Modern equipment and gentle care spaces designed for stress-free pet visits</small>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="facility-card card-pastel-yellow p-3 rounded-4 h-100">
+                <div class="summary-icon icon-yellow mb-2"><i class="fa-solid fa-user-doctor"></i></div>
+                <h6 class="fw-bold mb-1">Consultation &amp; Diagnostics</h6>
+                <p class="small text-muted mb-0">Separate cat &amp; dog consultation rooms with ultrasound and blood work.</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="facility-card card-pastel-purple p-3 rounded-4 h-100">
+                <div class="summary-icon icon-purple mb-2"><i class="fa-solid fa-syringe"></i></div>
+                <h6 class="fw-bold mb-1">Vaccination &amp; Dental Care</h6>
+                <p class="small text-muted mb-0">Preventive immunizations, microchipping, and ultrasonic dental scaling.</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="facility-card card-pastel-pink p-3 rounded-4 h-100">
+                <div class="summary-icon icon-pink mb-2"><i class="fa-solid fa-hotel"></i></div>
+                <h6 class="fw-bold mb-1">Air-Conditioned Pet Hotel</h6>
+                <p class="small text-muted mb-0">Private boarding suites with daily feeding, playtime, and vet supervision.</p>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="facility-card card-pastel-mint p-3 rounded-4 h-100">
+                <div class="summary-icon icon-mint mb-2"><i class="fa-solid fa-bath"></i></div>
+                <h6 class="fw-bold mb-1">Pet Grooming &amp; Pharmacy</h6>
+                <p class="small text-muted mb-0">Medicated baths, nail trimming, prescription diets, and retail pet shop.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Consistent Footer -->
+      <footer class="portal-footer text-center py-3 px-3">
+        &copy; 2026 VetCare Portal | Veterinary Clinic &amp; Pet Care Management System
+      </footer>
+    </div>
+  </div>
+
+  <!-- Edit Sample Clinic Info Modal -->
+  <div class="modal fade" id="editClinicModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content vet-modal">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">
+            <i class="fa-solid fa-pen-to-square text-purple me-2"></i>Edit Sample Clinic Details
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="editClinicForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="inputClinicName" class="form-label fw-bold">Clinic Name</label>
+              <input type="text" id="inputClinicName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="inputClinicAddress" class="form-label fw-bold">Full Address (Shah Alam)</label>
+              <textarea id="inputClinicAddress" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="inputClinicPhone" class="form-label fw-bold">Contact Number</label>
+              <input type="text" id="inputClinicPhone" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label for="inputClinicWhatsapp" class="form-label fw-bold">WhatsApp Number (Digits only, e.g. 60123456789)</label>
+              <input type="text" id="inputClinicWhatsapp" class="form-control" required />
+            </div>
+            <div class="mb-0">
+              <label for="inputClinicEmail" class="form-label fw-bold">Email Address</label>
+              <input type="email" id="inputClinicEmail" class="form-control" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-vet-primary rounded-pill px-4 fw-bold">Save Details</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
